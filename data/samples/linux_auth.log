@@ -1,0 +1,4 @@
+Dec 6 10:30:15 server sshd[1234]: Failed password for admin from 192.168.1.50 port 22 ssh2
+Dec 6 10:31:15 server sshd[1235]: Failed password for admin from 192.168.1.50 port 22 ssh2
+Dec 6 10:32:15 server sshd[1236]: Failed password for admin from 192.168.1.50 port 22 ssh2
+Dec 6 10:35:15 server sshd[1237]: Accepted password for user1 from 192.168.1.60 port 22 ssh2

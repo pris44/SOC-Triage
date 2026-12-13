@@ -1,0 +1,25 @@
+services:
+  app:
+    build: .
+    container_name: soc-triage-app
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      OLLAMA_URL: http://ollama:11434/api/chat
+      MODEL_NAME: qwen2.5:1.5b
+    volumes:
+      - ./data:/app/data
+      - ./reports:/app/reports
+    depends_on:
+      - ollama
+    restart: unless-stopped
+
+  ollama:
+    image: ollama/ollama:latest
+    container_name: soc-triage-ollama
+    volumes:
+      - ollama_data:/root/.ollama
+    restart: unless-stopped
+
+volumes:
+  ollama_data:
