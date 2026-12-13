@@ -1,3 +1,4 @@
+
 # SOC Triage – Agentic Security Operations Console
 
 ## 1. Project Overview
@@ -34,7 +35,7 @@ SOC Triage is a locally deployable, AI-assisted Security Operations Center (SOC)
 - Windows, Linux, or macOS.
 - Docker Desktop or Docker Engine with Docker Compose.
 - Internet connection for initial Docker image and AI model downloads.
-- Sufficient disk space for the Docker images and AI model.
+- Sufficient disk space for Docker images and AI model.
 
 ### Windows Installation
 
@@ -47,7 +48,7 @@ SOC Triage is a locally deployable, AI-assisted Security Operations Center (SOC)
 
 ### Manual Docker Installation
 
-Alternatively, open a terminal in the project directory and run:
+Run:
 
 ```bash
 docker compose up -d --build
@@ -65,14 +66,10 @@ Open http://127.0.0.1:8000.
 
 The Docker Compose configuration is stored in `docker-compose.yml`.
 
-Important environment variables:
-
 | Variable | Default Value | Purpose |
 |---|---|---|
 | OLLAMA_URL | http://ollama:11434/api/chat | Internal Ollama API endpoint |
 | MODEL_NAME | qwen2.5:1.5b | AI model used for investigations |
-
-To change the AI model, update `MODEL_NAME` in the Docker Compose configuration and download the selected model into the Ollama container.
 
 The application stores its SQLite database in the `data` directory and generated reports in the `reports` directory.
 
@@ -98,7 +95,7 @@ The application stores its SQLite database in the `data` directory and generated
 
 ## 8. Testing
 
-Run the tests locally using:
+Run the tests locally:
 
 ```bash
 python -m pytest tests -v
@@ -128,23 +125,14 @@ Confirm that port `8000` is available.
 
 ### AI model is missing
 
-Download the model again:
-
 ```bash
 docker exec soc-triage-ollama ollama pull qwen2.5:1.5b
 ```
 
 ### AI investigation is failing
 
-Check Ollama logs:
-
 ```bash
 docker compose logs -f ollama
-```
-
-Restart the application:
-
-```bash
 docker compose restart
 ```
 
@@ -156,15 +144,13 @@ To stop the application:
 docker compose down
 ```
 
-This stops and removes the containers while retaining the named Ollama model volume and local project data.
-
-To completely remove the containers and the downloaded Ollama model volume:
+To completely remove the containers and downloaded Ollama model volume:
 
 ```bash
 docker compose down -v
 ```
 
-**Warning:** The `-v` option deletes the named Docker volume containing the downloaded AI model. Back up any important project data before deleting the project folder.
+**Warning:** The `-v` option deletes the named Docker volume containing the downloaded AI model.
 
 ## 11. Responsible Use and Limitations
 
